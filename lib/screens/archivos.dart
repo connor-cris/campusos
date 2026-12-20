@@ -163,11 +163,11 @@ class _ArchivosScreenState extends State<ArchivosScreen> {
 
   Future<void> _subir() async {
     try {
-      final r = await FilePicker.platform.pickFiles(allowMultiple: true);
-      if (r == null) return;
+            final r = await FilePicker.pickFiles(allowMultiple: true);
+      if (r.isEmpty) return;
       ArchivoGuardado? ultimo;
       var n = 0;
-      for (final f in r.files) {
+            for (final f in r) {
         if (f.path == null) continue;
         ultimo = await FileService.i.guardar(f.path!, nombreOriginal: f.name);
         n++;
