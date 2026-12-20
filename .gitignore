@@ -34,3 +34,10 @@ ios/Flutter/flutter_export_environment.sh
 .vscode/*
 !.vscode/launch.json
 .DS_Store
+
+/android/
+/ios/
+/linux/
+/macos/
+/web/
+/windows/
