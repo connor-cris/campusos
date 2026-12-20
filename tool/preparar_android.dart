@@ -37,4 +37,24 @@ void main() {
 
   f.writeAsStringSync(s);
   stdout.writeln('AndroidManifest.xml listo.');
+
+  // El lint de release de Android falla por dentro (NoSuchMethodError) y
+  // tumba la compilacion; lo desactivamos solo para la compilacion release.
+  final kts = File('android/app/build.gradle.kts');
+  final groovy = File('android/app/build.gradle');
+  if (kts.existsSync()) {
+    var g = kts.readAsStringSync();
+    if (!g.contains('checkReleaseBuilds')) {
+      g += '\nandroid {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }\n}\n';
+      kts.writeAsStringSync(g);
+      stdout.writeln('build.gradle.kts: lint de release desactivado.');
+    }
+  } else if (groovy.existsSync()) {
+    var g = groovy.readAsStringSync();
+    if (!g.contains('checkReleaseBuilds')) {
+      g += '\nandroid {\n    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }\n}\n';
+      groovy.writeAsStringSync(g);
+      stdout.writeln('build.gradle: lint de release desactivado.');
+    }
+  }
 }
